@@ -180,6 +180,14 @@ node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
 
 4. 浏览器访问 `http://<NAS-IP>:8916`。
 
+更简单的方式（推荐）：仓库提供 `deploy.sh`，自动创建 `.env`、生成随机 `SESSION_SECRET` 并调用 compose，一条命令完成部署：
+
+```bash
+sh deploy.sh
+# 如需指定访问地址：
+APP_URL=http://192.168.1.10:8916 sh deploy.sh
+```
+
 `docker-compose.yml` 关键配置：
 
 - 端口仅映射 `8916:8916`，容器内只暴露一个 HTTP 端口；公网访问不在 V1 范围内，由飞牛 fnOS 的 HTTPS 反向代理提供安全入口
