@@ -1,0 +1,17 @@
+{
+  "id": "builtin-subscriptions-extract",
+  "name": "订阅摘录",
+  "description": "从账单或续费邮件摘要中提取订阅名称、金额、周期与下次续费日，需人工确认后导入。",
+  "target_module": "subscriptions",
+  "version": 1,
+  "is_builtin": true,
+  "fields": [
+    { "name": "name", "type": "string", "required": true, "map": "service name" },
+    { "name": "amount_minor", "type": "integer", "required": true, "map": "smallest currency unit" },
+    { "name": "currency", "type": "enum(CNY,USD)", "required": true, "map": "currency" },
+    { "name": "billing_cycle", "type": "enum(monthly,quarterly,semiannual,yearly,one_time)", "required": true, "map": "cycle" },
+    { "name": "next_renewal_date", "type": "string(YYYY-MM-DD)", "required": false, "map": "renewal date" },
+    { "name": "notes", "type": "string", "required": false, "map": "quota or remark" }
+  ],
+  "system_prompt": "你是订阅摘录助手。只依据提供的脱敏文本提取订阅字段，金额转换为整数最小货币单位，不确定的字段留空。输出 JSON 数组，不要写入业务表。"
+}

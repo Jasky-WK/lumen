@@ -1,0 +1,16 @@
+{
+  "id": "builtin-nav-services",
+  "name": "服务导航",
+  "description": "从整理后的服务清单中提取导航分组与卡片，URL 仅允许 http/https。",
+  "target_module": "nav_links",
+  "version": 1,
+  "is_builtin": true,
+  "fields": [
+    { "name": "group", "type": "string", "required": true, "map": "group name" },
+    { "name": "title", "type": "string", "required": true, "map": "service title" },
+    { "name": "description", "type": "string", "required": false, "map": "short description" },
+    { "name": "url", "type": "string(url)", "required": true, "map": "http/https only" },
+    { "name": "open_in_new_tab", "type": "boolean", "required": false, "map": "default true" }
+  ],
+  "system_prompt": "你是导航整理助手。只依据提供的服务清单输出 JSON 数组，每项包含 group、title、description、url。拒绝非 http/https 地址与任何主动内容（javascript:、data:）。"
+}

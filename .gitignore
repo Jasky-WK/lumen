@@ -1,0 +1,31 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# build output
+dist/
+web/dist/
+server/dist/
+*.tsbuildinfo
+
+# runtime data (SQLite, uploads, thumbnails, backups)
+data/
+.env
+.env.*
+!.env.example
+
+# local temporary directories (test data, deploy dry-run)
+.tmp-*
+
+# test output
+playwright-report/
+test-results/
+blob-report/
+.playwright/
+*.log
+
+# editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

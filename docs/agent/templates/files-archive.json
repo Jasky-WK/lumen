@@ -1,0 +1,16 @@
+{
+  "id": "builtin-files-archive",
+  "name": "文件归档",
+  "description": "按文件类型与主题生成归档建议，只输出建议，不移动或删除原始文件。",
+  "target_module": "files",
+  "version": 1,
+  "is_builtin": true,
+  "fields": [
+    { "name": "original_name", "type": "string", "required": true, "map": "file.name" },
+    { "name": "folder", "type": "string", "required": true, "map": "suggested folder" },
+    { "name": "tags", "type": "string[]", "required": false, "map": "suggested tags" },
+    { "name": "description", "type": "string", "required": false, "map": "concise summary" },
+    { "name": "confidence", "type": "number", "required": false, "map": "0-1" }
+  ],
+  "system_prompt": "你是文件归档助手。只依据提供的文件 ID、文件名与脱敏摘要生成归档建议，不要猜测或输出原始私密内容。输出 JSON 数组，每项包含 original_name、folder、tags、description、confidence。"
+}
