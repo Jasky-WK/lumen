@@ -1,7 +1,10 @@
 # syntax=docker/dockerfile:1
 
+# 国内网络可构建时通过构建参数替换基础镜像与 npm registry（compose 已设置默认值）
+ARG NODE_IMAGE=node:24-bookworm-slim
+
 # ── 基础阶段：固定 Node 24 与 pnpm 版本（与仓库 packageManager 一致）──────────
-FROM node:24-bookworm-slim AS base
+FROM ${NODE_IMAGE} AS base
 ENV CI=true \
     COREPACK_ENABLE_DOWNLOAD_PROMPT=0 \
     PNPM_HOME=/pnpm
@@ -10,10 +13,12 @@ WORKDIR /app
 
 # ── 依赖安装阶段：先复制清单以利用层缓存 ────────────────────────────────────
 FROM base AS deps
+ARG NPM_REGISTRY=https://registry.npmmirror.com
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY server/package.json server/
 COPY web/package.json web/
-RUN pnpm install --frozen-lockfile
+RUN pnpm config set registry "$NPM_REGISTRY" \
+ && pnpm install --frozen-lockfile
 
 # ── 构建阶段：编译服务端与前端，并生成仅含生产依赖的服务端部署目录 ──────────
 FROM deps AS build
@@ -25,7 +30,7 @@ RUN pnpm --filter daydeck-server build \
  && pnpm --filter daydeck-server deploy --prod /app/deploy
 
 # ── 运行阶段：只包含编译产物、生产依赖与前端静态文件 ────────────────────────
-FROM node:24-bookworm-slim AS runtime
+FROM ${NODE_IMAGE} AS runtime
 LABEL org.opencontainers.image.title="Daydeck" \
       org.opencontainers.image.description="自托管的个人人生助理 Web App（V0 基线）" \
       org.opencontainers.image.licenses="MIT"

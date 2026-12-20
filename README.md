@@ -130,7 +130,7 @@ node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
 
 ## Docker 部署（x86_64 / amd64）
 
-镜像为多阶段构建：`node:24-bookworm-slim` 上安装依赖并构建前后端，再通过 `pnpm deploy --prod` 只保留生产依赖与产物；运行阶段仅包含编译结果、生产依赖（`better-sqlite3` 自带 `linux-x64` 预编译二进制）和前端静态文件。容器以 root 运行（便于 NAS 上 `./data:/data` 绑定目录直接写入）。
+镜像为多阶段构建：`node:24-bookworm-slim` 上安装依赖并构建前后端，再通过 `pnpm deploy --prod` 只保留生产依赖与产物；运行阶段仅包含编译结果、生产依赖（`better-sqlite3` 自带 `linux-x64` 预编译二进制）和前端静态文件。容器以 root 运行（便于 NAS 上 `./data:/data` 绑定目录直接写入）。`docker-compose.yml` 默认使用国内镜像站：基础镜像走 DaoCloud（`docker.m.daocloud.io/library/node:24-bookworm-slim`），npm 依赖走 npmmirror（`https://registry.npmmirror.com`）；两者都可在 `.env` 中覆盖。
 
 ### 部署步骤
 
@@ -151,6 +151,23 @@ node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
 
    ```bash
    docker build --platform linux/amd64 -t daydeck:0.1.0 .
+   ```
+
+   国内镜像站可在 `.env` 中取消注释并覆盖，也可临时用环境变量传入：
+
+   ```bash
+   NODE_IMAGE=docker.1ms.run/library/node:24-bookworm-slim \
+   NPM_REGISTRY=https://registry.npmmirror.com \
+   docker compose up -d --build
+   ```
+
+   直接 `docker build` 时对应的参数：
+
+   ```bash
+   docker build --platform linux/amd64 \
+     --build-arg NODE_IMAGE=docker.m.daocloud.io/library/node:24-bookworm-slim \
+     --build-arg NPM_REGISTRY=https://registry.npmmirror.com \
+     -t daydeck:0.1.0 .
    ```
 
 3. 验证：
