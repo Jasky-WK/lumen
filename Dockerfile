@@ -1,5 +1,3 @@
-# syntax=docker/dockerfile:1
-
 # 国内网络可构建时通过构建参数替换基础镜像与 npm registry（compose 已设置默认值）
 ARG NODE_IMAGE=node:24-bookworm-slim
 
