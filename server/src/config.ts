@@ -23,6 +23,9 @@ const envSchema = z.object({
     .enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent'])
     .default('info'),
   REMINDER_CRON: z.string().min(1).default('*/5 * * * *'),
+  OVERDUE_CRON: z.string().min(1).default('0 9 * * *'),
+  RENEWAL_CRON: z.string().min(1).default('0 9 * * *'),
+  RECYCLE_CRON: z.string().min(1).default('0 4 * * *'),
   BACKUP_CRON: z.string().min(1).default('0 3 * * *'),
   BACKUP_KEEP: z.coerce.number().int().min(1).max(60).default(7),
   AI_ENDPOINT: z.string().url().optional(),
@@ -51,6 +54,9 @@ export type AppConfig = {
   appUrl: string;
   logLevel: string;
   reminderCron: string;
+  overdueCron: string;
+  renewalCron: string;
+  recycleCron: string;
   backupCron: string;
   backupKeep: number;
   ai: {
@@ -112,6 +118,9 @@ export function loadConfig(): AppConfig {
     appUrl: env.APP_URL,
     logLevel: env.LOG_LEVEL,
     reminderCron: env.REMINDER_CRON,
+    overdueCron: env.OVERDUE_CRON,
+    renewalCron: env.RENEWAL_CRON,
+    recycleCron: env.RECYCLE_CRON,
     backupCron: env.BACKUP_CRON,
     backupKeep: env.BACKUP_KEEP,
     ai: {

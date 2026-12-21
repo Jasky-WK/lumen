@@ -102,3 +102,46 @@ export function weekStartMonday(date: string): string {
 export function localDayBounds(date: string): { start: string; end: string } {
   return { start: `${date}T00:00:00.000Z`, end: `${date}T23:59:59.999Z` };
 }
+
+/** 返回指定时刻在目标时区相对 UTC 的偏移毫秒数（东八区为 +8h）。 */
+function timeZoneOffsetMs(timeZone: string, instantMs: number): number {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(new Date(instantMs));
+  const get = (type: Intl.DateTimeFormatPartTypes): number => {
+    const value = parts.find((part) => part.type === type)?.value ?? '0';
+    return Number(value);
+  };
+  const asUtc = Date.UTC(
+    get('year'),
+    get('month') - 1,
+    get('day'),
+    get('hour'),
+    get('minute'),
+    get('second'),
+  );
+  return asUtc - Math.floor(instantMs / 1000) * 1000;
+}
+
+/** 将指定时区的本地日期 + HH:MM 转换为 UTC 毫秒时间戳。 */
+export function zonedDateTimeToUtcMs(timeZone: string, date: string, time: string): number {
+  const { year, month, day } = parseYMD(date);
+  const match = /^(\d{2}):(\d{2})$/.exec(time);
+  if (!match) throw new Error(`时间格式无效：${time}`);
+  const hour = Number(match[1]);
+  const minute = Number(match[2]);
+  if (hour > 23 || minute > 59) throw new Error(`时间格式无效：${time}`);
+  const utcGuess = Date.UTC(year, month - 1, day, hour, minute, 0);
+  const offset = timeZoneOffsetMs(timeZone, utcGuess);
+  let timestamp = utcGuess - offset;
+  const refined = timeZoneOffsetMs(timeZone, timestamp);
+  if (refined !== offset) timestamp = utcGuess - refined;
+  return timestamp;
+}

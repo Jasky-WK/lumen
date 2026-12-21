@@ -91,7 +91,7 @@ pnpm start
 | `pnpm start` | 运行已构建的服务端 |
 | `pnpm typecheck` | 全仓库 TypeScript 类型检查 |
 | `pnpm license:check` | 扫描依赖许可证，拒绝 GPL/AGPL/LGPL/SSPL/UNLICENSED/NOASSERTION |
-| `pnpm test:api` | 服务端 API 集成测试（认证/会话/CSRF/限流/改密 + 任务/子任务/清单标签/重复任务/完成撤销/Today 聚合 + 订阅 CRUD/汇总/续费撤销） |
+| `pnpm test:api` | 服务端 API 集成测试（认证/会话/CSRF/限流/改密 + 任务/子任务/清单标签/重复任务/完成撤销/Today 聚合 + 订阅 CRUD/汇总/续费撤销 + 提醒引擎/站内通知） |
 | `pnpm test:smoke` | 冒烟测试：构建产物启动、健康检查、迁移幂等、认证后备份、重启后数据保留（需先 `pnpm build`） |
 | `pnpm test:visual` | Playwright 登录门禁测试 + 10 条页面交互测试 + 30 张视觉基线校验 |
 | `pnpm test:visual:update` | 重新生成视觉基线（UI 改动时使用） |
@@ -121,7 +121,10 @@ pnpm start
 | `TZ` | `Asia/Shanghai` | 单用户时区，用于「今天」、备份文件名与 cron 调度 |
 | `APP_URL` | `http://localhost:8916` | 对外访问地址（用于链接 / Cookie，V1 起生效），反向代理时填实际 HTTPS 地址 |
 | `LOG_LEVEL` | `info` | `fatal` / `error` / `warn` / `info` / `debug` / `trace` / `silent` |
-| `REMINDER_CRON` | `*/5 * * * *` | 提醒轮询周期（V0 仅调度骨架，V1 接入提醒引擎） |
+| `REMINDER_CRON` | `*/5 * * * *` | 任务提醒轮询周期（已接入提醒引擎，按 `TZ` 计算提醒时刻） |
+| `OVERDUE_CRON` | `0 9 * * *` | 每日逾期摘要生成时间 |
+| `RENEWAL_CRON` | `0 9 * * *` | 每日订阅续费提醒生成时间 |
+| `RECYCLE_CRON` | `0 4 * * *` | 每日回收站 30 天清理调度时间（清理逻辑随 V1-09 接入） |
 | `BACKUP_CRON` | `0 3 * * *` | 每日数据库备份时间 |
 | `BACKUP_KEEP` | `7` | 备份保留份数 |
 | `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` / `VAPID_SUBJECT` | 无 | 可选，Web Push（V1 起使用），由 `pnpm vapid:generate` 生成 |
