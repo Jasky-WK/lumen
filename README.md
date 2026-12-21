@@ -35,6 +35,7 @@ V0 已包含：
 │  ├─ design/screenshots/            # 30 张基线截图（纳入 git）
 │  ├─ licenses.md                    # 依赖与复制组件许可证清单
 │  ├─ research/market-benchmarks.md  # 待办/订阅同类产品调研与可采纳建议
+│  ├─ plans/v1-plan.md               # V1 版本计划（范围、验收、依赖与风险）
 │  └─ agent/templates/               # V1.1 Agent 模板示例
 ├─ scripts/                          # 许可证扫描、冒烟测试、VAPID 密钥生成
 ├─ server/                           # Fastify 服务端
