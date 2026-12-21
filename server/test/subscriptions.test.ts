@@ -166,7 +166,7 @@ test('订阅接口要求认证、金额精度校验与默认值', async () => {
     const health = await anon.ctx.app.inject({ method: 'GET', url: '/api/health' });
     assert.equal(health.statusCode, 200);
     const migrations = (health.json() as { db: { migrations: string[] } }).db.migrations;
-    assert.deepEqual(migrations, ['001', '002', '003', '004']);
+    assert.deepEqual(migrations, ['001', '002', '003', '004', '005']);
     // 迁移 004 将 subscriptions.remind_days_before 默认值更新为 5
     anon.ctx.db
       .prepare("INSERT INTO subscriptions (id, user_id, name) VALUES ('sub_schema', 'usr_local', '默认测试')")

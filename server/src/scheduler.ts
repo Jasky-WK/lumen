@@ -8,6 +8,7 @@ import {
   runSubscriptionRenewalReminders,
   runTaskReminders,
 } from './reminders.js';
+import { runRecycleCleanup } from './recycle.js';
 
 type Stop = () => void;
 
@@ -68,8 +69,13 @@ export function startScheduler(
   });
 
   add(config.recycleCron, '回收站清理', () => {
-    // 回收站 30 天物理清理在 V1-09 接入；此处保留独立调度槽位。
-    log.debug('回收站清理 tick（等待 V1-09 清理逻辑）');
+    const result = runRecycleCleanup(db, config);
+    if (result.total > 0) {
+      log.info(
+        { purged: result.purged, cutoff: result.cutoff },
+        '回收站过期清理完成（日志仅记录类型与数量）',
+      );
+    }
   });
 
   return () => {

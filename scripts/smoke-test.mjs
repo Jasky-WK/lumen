@@ -116,7 +116,8 @@ try {
     health.db.migrations.includes('001') &&
       health.db.migrations.includes('002') &&
       health.db.migrations.includes('003') &&
-      health.db.migrations.includes('004'),
+      health.db.migrations.includes('004') &&
+      health.db.migrations.includes('005'),
     '迁移未完整执行',
   );
   assert(health.storage.writable === true, '数据目录不可写');
@@ -140,7 +141,7 @@ try {
   server = startServer();
   const healthAfterRestart = await waitForHealth();
   assert(healthAfterRestart.status === 'ok', '重启后健康检查失败');
-  assert(healthAfterRestart.db.migrations.length === 4, '迁移被重复执行或缺失');
+  assert(healthAfterRestart.db.migrations.length === 5, '迁移被重复执行或缺失');
 
   console.log('Smoke test passed:', {
     service: health.service,
