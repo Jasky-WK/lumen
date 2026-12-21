@@ -23,7 +23,7 @@ test('健康检查、外壳与各页面基本内容', async ({ page, request }) 
   expect(health.status).toBe('ok');
   expect(health.service).toBe('daydeck');
   expect(health.db.ok).toBe(true);
-  expect(health.db.migrations).toEqual(expect.arrayContaining(['001', '002', '003']));
+  expect(health.db.migrations).toEqual(expect.arrayContaining(['001', '002', '003', '004']));
   expect(health.storage.writable).toBe(true);
 
   await page.goto('/', { waitUntil: 'networkidle' });
