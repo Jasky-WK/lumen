@@ -13,7 +13,8 @@
 
 | 依赖 | 许可证 |
 | --- | --- |
-| Fastify 5 / @fastify/static | MIT |
+| Fastify 5 / @fastify/static / @fastify/cookie | MIT |
+| @node-rs/argon2 | MIT |
 | better-sqlite3 | MIT |
 | zod | MIT |
 | node-cron | ISC |

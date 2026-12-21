@@ -1,4 +1,9 @@
 import { test, expect, type Page } from '@playwright/test';
+import { ensureAuthenticated } from './helpers';
+
+test.beforeEach(async ({ page }) => {
+  await ensureAuthenticated(page);
+});
 
 async function expectToast(page: Page, message: string) {
   await expect(page.locator('#toast-message')).toHaveText(message);
@@ -18,7 +23,7 @@ test('健康检查、外壳与各页面基本内容', async ({ page, request }) 
   expect(health.status).toBe('ok');
   expect(health.service).toBe('daydeck');
   expect(health.db.ok).toBe(true);
-  expect(health.db.migrations).toEqual(expect.arrayContaining(['001', '002']));
+  expect(health.db.migrations).toEqual(expect.arrayContaining(['001', '002', '003']));
   expect(health.storage.writable).toBe(true);
 
   await page.goto('/', { waitUntil: 'networkidle' });

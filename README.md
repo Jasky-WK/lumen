@@ -2,6 +2,8 @@
 
 自托管的个人人生助理 Web App（单用户、局域网优先）。当前仓库处于 **V0 基线**阶段：完成工程骨架、设计令牌、页面外壳与视觉回归基线，业务功能在各阶段逐步落地。
 
+> V1 开发中：认证与会话（首次设置、登录/登出、CSRF、限流、改密）已接入服务端与前端登录门禁；任务/订阅等业务 CRUD 仍在迁移中，V0 页面交互暂保持演示态。
+
 V0 已包含：
 
 - 按 `product-preview.html` 新版页面重建的前端（React 19）：Today、待办任务、订阅与会员（含资产与凭证）、设置、通知中心、Agent 控制台、日历预览，以及内置导航页演示视图（卡片/分组管理、Agent 四步整理、Lumo 预留）；导航页与文件柜入口以 `<iframe>` 加载外部服务地址（默认 SunPanel `http://localhost:3002`、OpenList `http://localhost:5244`，可在设置中修改）
@@ -89,8 +91,9 @@ pnpm start
 | `pnpm start` | 运行已构建的服务端 |
 | `pnpm typecheck` | 全仓库 TypeScript 类型检查 |
 | `pnpm license:check` | 扫描依赖许可证，拒绝 GPL/AGPL/LGPL/SSPL/UNLICENSED/NOASSERTION |
-| `pnpm test:smoke` | 冒烟测试：构建产物启动、健康检查、迁移幂等、备份、重启后数据保留（需先 `pnpm build`） |
-| `pnpm test:visual` | Playwright 冒烟交互测试（10 条）+ 30 张视觉基线校验 |
+| `pnpm test:api` | 服务端 API 集成测试（当前覆盖认证、会话、CSRF、限流与改密） |
+| `pnpm test:smoke` | 冒烟测试：构建产物启动、健康检查、迁移幂等、认证后备份、重启后数据保留（需先 `pnpm build`） |
+| `pnpm test:visual` | Playwright 登录门禁测试 + 10 条页面交互测试 + 30 张视觉基线校验 |
 | `pnpm test:visual:update` | 重新生成视觉基线（UI 改动时使用） |
 | `pnpm vapid:generate` | 生成 Web Push VAPID 密钥对 |
 

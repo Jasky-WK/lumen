@@ -2,6 +2,8 @@
 
 > 状态：计划草案（2026-12-21）。依据：`prd.md`（v1.3）、`prd-review.md`、`README.md`、`docs/research/market-benchmarks.md` 与当前 V0 代码/测试现状。
 >
+> 进度：M1 认证基础进行中——已完成会话迁移 003、首次设置/登录/登出/改密 API、CSRF/限流/会话过期、前端登录门禁与 `pnpm test:api` 测试骨架。
+>
 > 说明：本文不替代 PRD；若计划与 PRD 不一致，以“待确认决策”列出（见第 6 节），确认后同步回 PRD。
 
 ## 1. 版本定位与核心目标

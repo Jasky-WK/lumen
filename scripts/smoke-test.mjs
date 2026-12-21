@@ -67,16 +67,64 @@ function assert(condition, message) {
   if (!condition) throw new Error(message);
 }
 
+function parseSetCookie(response) {
+  const list =
+    typeof response.headers.getSetCookie === 'function'
+      ? response.headers.getSetCookie()
+      : [response.headers.get('set-cookie')].filter(Boolean);
+  const cookies = {};
+  for (const raw of list) {
+    const first = String(raw).split(';')[0] ?? '';
+    const index = first.indexOf('=');
+    if (index <= 0) continue;
+    cookies[first.slice(0, index).trim()] = first.slice(index + 1).trim();
+  }
+  return cookies;
+}
+
+async function setupSmokeAccount() {
+  const meResponse = await fetch(`${baseUrl}/api/auth/me`);
+  assert(meResponse.status === 200, 'GET /api/auth/me 异常');
+  const me = await meResponse.json();
+  const csrfCookie = parseSetCookie(meResponse).daydeck_csrf;
+  assert(csrfCookie, '未收到 CSRF Cookie');
+  const setupResponse = await fetch(`${baseUrl}/api/auth/setup`, {
+    method: 'POST',
+    headers: {
+      'content-type': 'application/json',
+      cookie: `daydeck_csrf=${csrfCookie}`,
+      'x-csrf-token': me.csrfToken,
+    },
+    body: JSON.stringify({ password: 'smoke-test-password', displayName: 'Owner' }),
+  });
+  assert(setupResponse.status === 201, `首次设置状态码异常：${setupResponse.status}`);
+  const sessionCookie = parseSetCookie(setupResponse).daydeck_session;
+  assert(sessionCookie, '未收到会话 Cookie');
+  return {
+    csrfToken: me.csrfToken,
+    cookie: `daydeck_csrf=${csrfCookie}; daydeck_session=${sessionCookie}`,
+  };
+}
+
 let server = startServer();
 try {
   const health = await waitForHealth();
   assert(health.status === 'ok', `健康检查状态异常：${JSON.stringify(health)}`);
   assert(health.service === 'daydeck', 'service 字段不正确');
   assert(health.db.ok === true, '数据库不可用');
-  assert(health.db.migrations.includes('001') && health.db.migrations.includes('002'), '迁移未完整执行');
+  assert(
+    health.db.migrations.includes('001') &&
+      health.db.migrations.includes('002') &&
+      health.db.migrations.includes('003'),
+    '迁移未完整执行',
+  );
   assert(health.storage.writable === true, '数据目录不可写');
 
-  const backupResponse = await fetch(`${baseUrl}/api/data/backup`, { method: 'POST' });
+  const auth = await setupSmokeAccount();
+  const backupResponse = await fetch(`${baseUrl}/api/data/backup`, {
+    method: 'POST',
+    headers: { cookie: auth.cookie, 'x-csrf-token': auth.csrfToken },
+  });
   assert(backupResponse.status === 201, `备份接口状态码异常：${backupResponse.status}`);
   const backupPayload = await backupResponse.json();
   const backupPath = path.join(dataDir, 'backups', backupPayload.backup.file);
@@ -91,7 +139,7 @@ try {
   server = startServer();
   const healthAfterRestart = await waitForHealth();
   assert(healthAfterRestart.status === 'ok', '重启后健康检查失败');
-  assert(healthAfterRestart.db.migrations.length === 2, '迁移被重复执行或缺失');
+  assert(healthAfterRestart.db.migrations.length === 3, '迁移被重复执行或缺失');
 
   console.log('Smoke test passed:', {
     service: health.service,

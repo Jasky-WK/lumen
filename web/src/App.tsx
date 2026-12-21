@@ -1,4 +1,5 @@
 import { AppProvider, useApp } from './app/store';
+import { AuthGate } from './auth/AuthGate';
 import { Overlays } from './components/Overlays';
 import { MobileNav, Sidebar, Topbar } from './components/Shell';
 import { Sprite } from './components/Sprite';
@@ -64,8 +65,10 @@ function AppLayout() {
 
 export function App() {
   return (
-    <AppProvider>
-      <AppLayout />
-    </AppProvider>
+    <AuthGate>
+      <AppProvider>
+        <AppLayout />
+      </AppProvider>
+    </AuthGate>
   );
 }

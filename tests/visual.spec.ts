@@ -1,4 +1,9 @@
 import { test, expect } from '@playwright/test';
+import { ensureAuthenticated } from './helpers';
+
+test.beforeEach(async ({ page }) => {
+  await ensureAuthenticated(page);
+});
 
 const PAGES = ['today', 'tasks', 'subscriptions', 'settings', 'agent'] as const;
 const THEMES = ['light', 'dark'] as const;

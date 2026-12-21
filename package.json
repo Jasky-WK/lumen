@@ -13,6 +13,7 @@
     "build": "pnpm --filter daydeck-server build && pnpm --filter @daydeck/web build",
     "start": "node server/dist/index.js",
     "typecheck": "pnpm -r typecheck",
+    "test:api": "pnpm --filter daydeck-server test",
     "license:check": "node scripts/check-licenses.mjs",
     "test:smoke": "node scripts/smoke-test.mjs",
     "test:visual": "playwright test",
