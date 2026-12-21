@@ -6,6 +6,7 @@ import type { AppConfig } from './config.js';
 import { openDatabase, type Db } from './db.js';
 import { ensureDataDirs } from './paths.js';
 import { registerAuth } from './auth.js';
+import { registerTaskRoutes } from './tasks.js';
 import { registerHealthRoutes } from './routes/health.js';
 import { startScheduler } from './scheduler.js';
 import { APP_VERSION } from './version.js';
@@ -31,6 +32,7 @@ export async function buildApp(config: AppConfig): Promise<AppContext> {
   }) as unknown as FastifyInstance & { log: FastifyBaseLogger };
 
   await registerAuth(app, { config, db });
+  registerTaskRoutes(app, { db, config });
   await registerHealthRoutes(app, { config, db, startedAt });
 
   const hasWebBuild = fs.existsSync(path.join(config.webDistDir, 'index.html'));
