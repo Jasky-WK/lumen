@@ -93,6 +93,8 @@ pnpm start
 | `pnpm license:check` | 扫描依赖许可证，拒绝 GPL/AGPL/LGPL/SSPL/UNLICENSED/NOASSERTION |
 | `pnpm test:api` | 服务端 API 集成测试（认证/会话/CSRF/限流/改密 + 任务/子任务/清单标签/重复任务/完成撤销/Today 聚合 + 订阅 CRUD/汇总/续费撤销 + 提醒引擎/站内通知 + 文件柜文件夹/上传/预览/下载/缩略图/软删除 + 回收站列表/恢复/立即清理/30 天过期清理/脱敏日志 + 导航分组卡片/排序/URL 校验 + 设置持久化/数据导出 JSON 与 CSV + Lumo 集成占位） |
 | `pnpm test:smoke` | 冒烟测试：构建产物启动、健康检查、迁移幂等、认证后备份、重启后数据保留（需先 `pnpm build`） |
+| `pnpm test:restore` | 恢复与升级演练：备份 → 停服 → 恢复数据库 → 缺少/孤儿文件校验与清理 → 重启后任务/订阅/文件校验；并验证 V0 数据库升级到 V1 数据保留（需先 `pnpm build`） |
+| `pnpm verify:data` | 校验 `DATA_DIR` 中数据库文件记录与 `/data/files`、`/data/thumbs` 实体一致；加 `-- --clean-orphans` 清理孤儿文件，加 `-- --data-dir <目录>` 指定数据目录 |
 | `pnpm test:visual` | Playwright 登录门禁测试 + 10 条页面交互测试 + 30 张视觉基线校验 |
 | `pnpm test:visual:update` | 重新生成视觉基线（UI 改动时使用） |
 | `pnpm vapid:generate` | 生成 Web Push VAPID 密钥对 |
@@ -273,6 +275,19 @@ docker compose up -d --build
 
 6. **清理孤儿文件并校验缺失文件**（数据库有记录但磁盘无文件 / 磁盘有实体但数据库无记录）：
 
+   仓库内提供 `scripts/verify-data.mjs`（`pnpm verify:data`），在宿主机或容器内均可执行；校验输出 JSON 报告，`missingFiles`/`missingThumbs` 为空且 `orphanFiles`/`orphanThumbs` 为空、`integrity=ok` 时退出码为 0：
+
+   ```bash
+   # 宿主机（DATA_DIR 指向绑定的 ./data）
+   node scripts/verify-data.mjs --data-dir ./data
+   # 容器内（先构建镜像内脚本可用 node 直接运行宿主机挂载目录）
+   docker compose exec daydeck node /app/scripts/verify-data.mjs --data-dir /data
+   # 确认缺失为空后，一键清理孤儿实体文件并重新校验
+   docker compose exec daydeck node /app/scripts/verify-data.mjs --data-dir /data --clean-orphans
+   ```
+
+   - 也可以使用等价的只读 SQL 检查（不依赖仓库脚本）：
+
    ```bash
    docker compose exec daydeck node -e "
    const Database = require('/app/server/node_modules/better-sqlite3');
@@ -289,13 +304,8 @@ docker compose up -d --build
    ```
 
    - `missing` 为空、`orphans` 为空表示数据库与文件完全一致；`missing` 非空需从 NAS 备份补齐对应文件再复查
-   - 确认 `orphans` 列表无误后删除孤儿文件（这些文件在数据库中已无记录）：
-
-     ```bash
-     docker compose exec daydeck rm -f -- /data/files/<孤儿文件名1> /data/files/<孤儿文件名2>
-     ```
-
-   - 清理后再次执行上面的校验脚本，应输出 `{"missing":[],"orphans":[]}`
+   - `--clean-orphans` 只删除 `files/` 与 `thumbs/` 中不在数据库记录内的文件（拒绝路径分隔符与 `..`），清理后再次校验应返回 `ok: true`
+   - 本地可执行 `pnpm build && pnpm test:restore` 在临时目录自动完成「备份 → 停服 → 恢复 → 缺文件检测 → 孤儿清理 → 重启校验」以及「V0 数据库升级到 V1 数据保留」演练，不会触碰真实 `./data`
 
 7. **恢复完成**：重新执行 `curl http://127.0.0.1:8916/api/health` 并记录演练时间、备份文件名与校验结果。
 
@@ -303,7 +313,7 @@ docker compose up -d --build
 
 - **开发热更新**：`pnpm dev` 下 Vite HMR 让前端样式/组件改动在 2 秒内可见；服务端由 `tsx watch` 自动重启。前端 `vite.config.ts` 将 `/api` 代理到 `127.0.0.1:8916`，无需额外配置跨域
 - **生产更新**：拉取代码后执行 `pnpm build` 与测试，再 `docker compose up -d --build` 重建容器；`/data` 卷保持不变
-- **依赖变更**：使用 pnpm 安装并提交更新后的 `pnpm-lock.yaml`；`pnpm-workspace.yaml` 的 `allowBuilds` 控制允许执行安装脚本的包（`better-sqlite3`、`esbuild`、`sharp`）
+- **依赖变更**：使用 pnpm 安装并提交更新后的 `pnpm-lock.yaml`；`pnpm-workspace.yaml` 的 `allowBuilds` 控制允许执行安装脚本的包（`better-sqlite3`、`esbuild`）
 - **数据库迁移**：在 `server/migrations/` 新增下一个编号的 SQL 文件（如 `003_xxx.sql`），语句需幂等（`IF NOT EXISTS` 等）；已应用的迁移文件不要修改。启动时自动执行未应用迁移，健康检查会返回已应用版本列表
 
 ## 设计令牌与视觉基线

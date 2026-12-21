@@ -46,6 +46,7 @@ WORKDIR /app
 # 因此前端静态产物需要放在 /app/web/dist，迁移文件随服务端 deploy 输出位于 /app/server/migrations。
 COPY --from=build /app/deploy /app/server
 COPY --from=build /app/web/dist /app/web/dist
+COPY scripts/verify-data.mjs /app/scripts/verify-data.mjs
 
 RUN mkdir -p /data/files /data/thumbs /data/backups
 

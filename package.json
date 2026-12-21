@@ -16,6 +16,8 @@
     "test:api": "pnpm --filter daydeck-server test",
     "license:check": "node scripts/check-licenses.mjs",
     "test:smoke": "node scripts/smoke-test.mjs",
+    "test:restore": "node scripts/restore-drill.mjs",
+    "verify:data": "node scripts/verify-data.mjs",
     "test:visual": "playwright test",
     "test:visual:update": "playwright test --update-snapshots",
     "vapid:generate": "node scripts/vapid-keys.mjs"
