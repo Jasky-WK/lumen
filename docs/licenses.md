@@ -15,6 +15,8 @@
 | --- | --- |
 | Fastify 5 / @fastify/static / @fastify/cookie | MIT |
 | @node-rs/argon2 | MIT |
+| @fastify/multipart | MIT |
+| @napi-rs/image | MIT |
 | better-sqlite3 | MIT |
 | zod | MIT |
 | node-cron | ISC |

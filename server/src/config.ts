@@ -28,6 +28,7 @@ const envSchema = z.object({
   RECYCLE_CRON: z.string().min(1).default('0 4 * * *'),
   BACKUP_CRON: z.string().min(1).default('0 3 * * *'),
   BACKUP_KEEP: z.coerce.number().int().min(1).max(60).default(7),
+  MAX_UPLOAD_BYTES: z.coerce.number().int().min(1).max(2_147_483_647).default(200 * 1024 * 1024),
   AI_ENDPOINT: z.string().url().optional(),
   AI_MODEL: z.string().optional(),
   AI_API_KEY: z.string().optional(),
@@ -59,6 +60,7 @@ export type AppConfig = {
   recycleCron: string;
   backupCron: string;
   backupKeep: number;
+  maxUploadBytes: number;
   ai: {
     enabled: boolean;
     endpoint?: string;
@@ -123,6 +125,7 @@ export function loadConfig(): AppConfig {
     recycleCron: env.RECYCLE_CRON,
     backupCron: env.BACKUP_CRON,
     backupKeep: env.BACKUP_KEEP,
+    maxUploadBytes: env.MAX_UPLOAD_BYTES,
     ai: {
       enabled: Boolean(env.AI_ENDPOINT && env.AI_API_KEY),
       endpoint: env.AI_ENDPOINT,

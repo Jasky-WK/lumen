@@ -8,12 +8,14 @@
     "dev": "tsx watch src/index.ts",
     "build": "tsc -p tsconfig.json",
     "start": "node dist/index.js",
-    "test": "tsx --test test/auth.test.ts test/tasks.test.ts test/subscriptions.test.ts test/notifications.test.ts",
+    "test": "tsx --test test/auth.test.ts test/tasks.test.ts test/subscriptions.test.ts test/notifications.test.ts test/files.test.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
     "@fastify/cookie": "^11.1.6",
+    "@fastify/multipart": "^10.1.10",
     "@fastify/static": "^11.0.0",
+    "@napi-rs/image": "^1.16.1",
     "@node-rs/argon2": "^2.2.2",
     "better-sqlite3": "^13.2.0",
     "dotenv": "^18.0.10",

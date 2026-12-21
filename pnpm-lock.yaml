@@ -197,9 +197,15 @@ importers:
       '@fastify/cookie':
         specifier: ^11.1.6
         version: 11.1.6
+      '@fastify/multipart':
+        specifier: ^10.1.10
+        version: 10.1.10
       '@fastify/static':
         specifier: ^11.0.0
         version: 11.0.0
+      '@napi-rs/image':
+        specifier: ^1.16.1
+        version: 1.16.1
       '@node-rs/argon2':
         specifier: ^2.2.2
         version: 2.2.2
@@ -258,6 +264,15 @@ importers:
         version: 8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(tsx@4.23.16)
 
 packages:
+
+  '@emnapi/core@2.0.0-beta.5':
+    resolution: {integrity: sha512-j/U3gt61ObgCsoGDK9A6BhfgSjQJXXliyUrwha3IS79Sx3RmH4f2vUR88L/YlPc9GoIr8CAL3hZUFEHCaNrt4w==}
+
+  '@emnapi/runtime@2.0.0-beta.5':
+    resolution: {integrity: sha512-XqbnvERLB4xoVhldgwBW/PE6e0xJ0Kao4ZyauYBl11hTli0oefMnM+pb4nlo0XaEbSyMVcFhYDynTDunQVobnQ==}
+
+  '@emnapi/wasi-threads@2.3.0':
+    resolution: {integrity: sha512-fROxOJj+d7zgWn3oX53EV7ivZoHXQh6JxmtKKp5WmbiymusFC9aZSEujS1LjHHgxxCwxLhGn2Mtb+KknBq1ICw==}
 
   '@esbuild/aix-ppc64@0.28.2':
     resolution: {integrity: sha512-XExcO+dvLKvVtNTibSTBej1NCAbaGhWn9Ww1ZPx80qsahhPFe/8jgWP0IchNe0F3HwkU7n8ejhH8bjonqht8mQ==}
@@ -421,6 +436,9 @@ packages:
   '@fastify/ajv-compiler@4.0.9':
     resolution: {integrity: sha512-r7l+tGli5qCwRda9RUxpm97PweKFAQQtSNjqSPaArN6Jhz0iEm1K1Gd+e07WeccEqZtR3UpYS3sQ4kA4U0UBrQ==}
 
+  '@fastify/busboy@3.2.7':
+    resolution: {integrity: sha512-IVR+ecpSAJX1VOn0VsDccT8dIqgekrpzxgDrZxdZoz+DCYh3OyYyaBS52zsz+qu6ruPeMrFo2fjZoMvp8SLYnQ==}
+
   '@fastify/cookie@11.1.6':
     resolution: {integrity: sha512-qrbeQYm1FFLKdyEz810EceVcm5SpAZIWKLFfJJlhYvsUZTlbPbBiSXSWyt5aF/tBo9yy63SojZ3dU/vJ14BSWw==}
 
@@ -439,6 +457,9 @@ packages:
   '@fastify/merge-json-schemas@0.2.2':
     resolution: {integrity: sha512-d/gx9sRbUCVgGRGzma46wLcwiY8noTqO2Nmjg/vbTARxHRE5bdh5PIL8s97Lt1X7ScRWRW52eVYxwIoPwIdVUA==}
 
+  '@fastify/multipart@10.1.10':
+    resolution: {integrity: sha512-/36Q/ZaSXAqbYDwHyR7FlylT3Bx/ScOV5aqVSoHfkKRqdstw5N4zAIoIv6LOuQddmm50jPcvDFuSimZGqVZb4A==}
+
   '@fastify/proxy-addr@5.1.3':
     resolution: {integrity: sha512-ptgIgB+abBNTs5lsKNvFaKMCauPaTOE6ZIjxJr3FxCLehmYQQKYGg4srwwNICR9QQlFrYw59jWAo+i9GalVCaw==}
 
@@ -454,6 +475,98 @@ packages:
   '@lukeed/ms@2.0.2':
     resolution: {integrity: sha512-9I2Zn6+NJLfaGoz9jN3lpwDgAYvfGeNYdbAIjJOqzs4Tpc+VU3Jqq4IofSUBKajiDS8k9fZIg18/z13mpk1bsA==}
     engines: {node: '>=8'}
+
+  '@napi-rs/image-android-arm64@1.16.1':
+    resolution: {integrity: sha512-KVZaofe1OrfpudxMFkclWfPThu+8bj7cp+4ZCzKZkelzqmQxwZTOBbxc1g6qx5ndj8vwb4kPbBpGRaU2om+rDQ==}
+    engines: {node: '>= 10'}
+    cpu: [arm64]
+    os: [android]
+
+  '@napi-rs/image-darwin-arm64@1.16.1':
+    resolution: {integrity: sha512-ScJaWVCROClt8j1qHqjSgFWiQKH0O06MPi0B5VOKMK3V59kbn15ptBb/DUz3BjlsAlhnIMfSiQct0MkEUDnApg==}
+    engines: {node: '>= 10'}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@napi-rs/image-darwin-x64@1.16.1':
+    resolution: {integrity: sha512-+1IdJQu55uTK08RiPt71Q9Bggh0mTfrkReFT494L1pq09G4R8DL3oLevyy6Z5spBfoQP0WQmA8u3B5f/3mt9rw==}
+    engines: {node: '>= 10'}
+    cpu: [x64]
+    os: [darwin]
+
+  '@napi-rs/image-freebsd-x64@1.16.1':
+    resolution: {integrity: sha512-wdFarSjbJ6oL/wXZhc0CnQg8sI/Cod+bQZMv2t6pDTkObKHpfu0Ww9J3/ECN8+vrUBOOJGzL6VdMbSM+B+ALkQ==}
+    engines: {node: '>= 10'}
+    cpu: [x64]
+    os: [freebsd]
+
+  '@napi-rs/image-linux-arm-gnueabihf@1.16.1':
+    resolution: {integrity: sha512-nF087SC7EWikoAfiqXNAJYkd6+QvqNgwjVoeTBchf0CFWaA+J26fNN6MC7DDYOtpGAScLq64J/WXA/hw/Yrf1Q==}
+    engines: {node: '>= 10'}
+    cpu: [arm]
+    os: [linux]
+
+  '@napi-rs/image-linux-arm64-gnu@1.16.1':
+    resolution: {integrity: sha512-87KDgpP/HtxK6pq3LZtiprCdWXEylu7HAUJnRPRmbRIJt8JbNySi77xmJmNIGAQ/YHOH81Z28gL16paKzTRtrA==}
+    engines: {node: '>= 10'}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  '@napi-rs/image-linux-arm64-musl@1.16.1':
+    resolution: {integrity: sha512-/H3WTkO5I6pXxzPPSdODPrZviTZ57xlmzxM4jSYdmDb4ZvOjLGhIJg6G9HDyTE9txxtY0rGs5ELY2yxAVvheEg==}
+    engines: {node: '>= 10'}
+    cpu: [arm64]
+    os: [linux]
+    libc: [musl]
+
+  '@napi-rs/image-linux-x64-gnu@1.16.1':
+    resolution: {integrity: sha512-RVauaD33j6IkyvVczbLoRksM/3HJW/vY2OI0T9mYj2IZnZkqLHFFDpUB+e9vzNTzcochpGrAQsvZBiTNvdWxYw==}
+    engines: {node: '>= 10'}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  '@napi-rs/image-linux-x64-musl@1.16.1':
+    resolution: {integrity: sha512-xRRCS/pbDTOxiUxm4kLnQxcrRf6QYYPgFu2ocw5aMLcJsc/xhew7kSCxByazUqPcOVlV3Gc/kAsuZvrR45tI6A==}
+    engines: {node: '>= 10'}
+    cpu: [x64]
+    os: [linux]
+    libc: [musl]
+
+  '@napi-rs/image-wasm32-wasi@1.16.1':
+    resolution: {integrity: sha512-WHV3Dqr0vhryMdKxKfQhrHTIc+eyF1IWNgrpohqfAu70FFnWTACHNQXkvWcW/KzrOE246P9nLEi2wSruRH53Hw==}
+    engines: {node: ^20.19.0 || ^22.13.0 || >=23.5.0}
+    cpu: [wasm32]
+
+  '@napi-rs/image-win32-arm64-msvc@1.16.1':
+    resolution: {integrity: sha512-3NiOaXlmXSu2y+u7wCojInTJzXgQTm+kLhNszD/oPGxY52+9S84qBTVo5VrfSDdHjP9NNskiheEiKvAAk1v1+w==}
+    engines: {node: '>= 10'}
+    cpu: [arm64]
+    os: [win32]
+
+  '@napi-rs/image-win32-ia32-msvc@1.16.1':
+    resolution: {integrity: sha512-i89PN8m4TPkkGcITDas2yfQai0QOWybU679E7ShF1DidYIHJEwT0ql/cd9XszyHVdEBqpxunYecIdh2Jr1wMbg==}
+    engines: {node: '>= 10'}
+    cpu: [ia32]
+    os: [win32]
+
+  '@napi-rs/image-win32-x64-msvc@1.16.1':
+    resolution: {integrity: sha512-eNJ8FfJ+KRr476iT2sjbA5pRnukGBESe+Ze+Kokz+70azLEqNmvm1P5ZLwEmi0joXjhtYqBt+oMJDf87NSQqFQ==}
+    engines: {node: '>= 10'}
+    cpu: [x64]
+    os: [win32]
+
+  '@napi-rs/image@1.16.1':
+    resolution: {integrity: sha512-wByPIrz/IeenMP4WKZhw51CM1kBaFg4mKmDSuParaELXa1GjKqZ6WbN1JBH6yso0Qw0HRgCL1PYP1uLduF2xqA==}
+    engines: {node: '>= 10'}
+
+  '@napi-rs/wasm-runtime@1.3.0':
+    resolution: {integrity: sha512-S3gO1nTb64lybyfaHQ4MCRqCvNK34ikSCjkd56vZfSYbOpAHJ+C8Word1j98tZ2J0U8Ao8tG/d4uhSusnNbjNA==}
+    engines: {node: ^20.19.0 || ^22.13.0 || >=23.5.0}
+    peerDependencies:
+      '@emnapi/core': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6
+      '@emnapi/runtime': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6
 
   '@node-rs/argon2-android-arm-eabi@2.2.2':
     resolution: {integrity: sha512-c11BOrPLBWNC1cDyzGB+Bil+flmxfZbB2hv8EhcobmAsFKMyqkHPNhUY4qhcjv1U+4+Vmw4G8H+l224iO2g/Dw==}
@@ -655,6 +768,9 @@ packages:
 
   '@rolldown/pluginutils@1.1.2':
     resolution: {integrity: sha512-9r1cDtD0TxNBF9lVoW3Xj29xy+K+6581w4SN++wpqCDp+PG7i6hL1iU6H3pxy0ULkApALahn4s8uvN/AsKAIWA==}
+
+  '@tybys/wasm-util@0.10.5':
+    resolution: {integrity: sha512-dOGOPxlaNV+G046mZzN+9C0dAcQZeSKcXiVaM0TYy/LM4ttTmgSBDxYfovcYI8Em3+eAbiAYpvWLOv8+ZVRJKA==}
 
   '@types/better-sqlite3@7.6.13':
     resolution: {integrity: sha512-NMv9ASNARoKksWtsq/SHakpYAYnhBrQgGD8zkLYk/jaK8jUGn08CfEdTRgYhMypUQAfzSP8W6gNLe0q19/t4VA==}
@@ -1067,6 +1183,9 @@ packages:
     resolution: {integrity: sha512-o5sSPKEkg/DIQNmH43V0/uerLrpzVedkUh8tGNvaeXpfpuwjKenlSox/2O/BTlZUtEe+JG7s5YhEz608PlAHRA==}
     engines: {node: '>=0.6'}
 
+  tslib@2.9.1:
+    resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
+
   tsx@4.23.16:
     resolution: {integrity: sha512-AdAQF29QXfohymtFo7DAJVTfkiWrfPNVxlfs0vrS9Sly/FZfPBJRG308k51LNHY6lxPCdjIlxKwCGVY2kyqmKA==}
     engines: {node: '>=18.0.0'}
@@ -1127,6 +1246,22 @@ packages:
     resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
 
 snapshots:
+
+  '@emnapi/core@2.0.0-beta.5':
+    dependencies:
+      '@emnapi/wasi-threads': 2.3.0
+      tslib: 2.9.1
+    optional: true
+
+  '@emnapi/runtime@2.0.0-beta.5':
+    dependencies:
+      tslib: 2.9.1
+    optional: true
+
+  '@emnapi/wasi-threads@2.3.0':
+    dependencies:
+      tslib: 2.9.1
+    optional: true
 
   '@esbuild/aix-ppc64@0.28.2':
     optional: true
@@ -1214,6 +1349,8 @@ snapshots:
       ajv-formats: 3.0.1
       fast-uri: 4.2.4
 
+  '@fastify/busboy@3.2.7': {}
+
   '@fastify/cookie@11.1.6':
     dependencies:
       cookie: 2.0.2
@@ -1232,6 +1369,14 @@ snapshots:
   '@fastify/merge-json-schemas@0.2.2':
     dependencies:
       dequal: 2.0.3
+
+  '@fastify/multipart@10.1.10':
+    dependencies:
+      '@fastify/busboy': 3.2.7
+      '@fastify/deepmerge': 3.2.4
+      '@fastify/error': 4.3.0
+      fastify-plugin: 6.0.1
+      secure-json-parse: 4.1.1
 
   '@fastify/proxy-addr@5.1.3':
     dependencies:
@@ -1259,6 +1404,72 @@ snapshots:
   '@isaacs/nonrecursive-glob-match@1.1.9': {}
 
   '@lukeed/ms@2.0.2': {}
+
+  '@napi-rs/image-android-arm64@1.16.1':
+    optional: true
+
+  '@napi-rs/image-darwin-arm64@1.16.1':
+    optional: true
+
+  '@napi-rs/image-darwin-x64@1.16.1':
+    optional: true
+
+  '@napi-rs/image-freebsd-x64@1.16.1':
+    optional: true
+
+  '@napi-rs/image-linux-arm-gnueabihf@1.16.1':
+    optional: true
+
+  '@napi-rs/image-linux-arm64-gnu@1.16.1':
+    optional: true
+
+  '@napi-rs/image-linux-arm64-musl@1.16.1':
+    optional: true
+
+  '@napi-rs/image-linux-x64-gnu@1.16.1':
+    optional: true
+
+  '@napi-rs/image-linux-x64-musl@1.16.1':
+    optional: true
+
+  '@napi-rs/image-wasm32-wasi@1.16.1':
+    dependencies:
+      '@emnapi/core': 2.0.0-beta.5
+      '@emnapi/runtime': 2.0.0-beta.5
+      '@napi-rs/wasm-runtime': 1.3.0(@emnapi/core@2.0.0-beta.5)(@emnapi/runtime@2.0.0-beta.5)
+    optional: true
+
+  '@napi-rs/image-win32-arm64-msvc@1.16.1':
+    optional: true
+
+  '@napi-rs/image-win32-ia32-msvc@1.16.1':
+    optional: true
+
+  '@napi-rs/image-win32-x64-msvc@1.16.1':
+    optional: true
+
+  '@napi-rs/image@1.16.1':
+    optionalDependencies:
+      '@napi-rs/image-android-arm64': 1.16.1
+      '@napi-rs/image-darwin-arm64': 1.16.1
+      '@napi-rs/image-darwin-x64': 1.16.1
+      '@napi-rs/image-freebsd-x64': 1.16.1
+      '@napi-rs/image-linux-arm-gnueabihf': 1.16.1
+      '@napi-rs/image-linux-arm64-gnu': 1.16.1
+      '@napi-rs/image-linux-arm64-musl': 1.16.1
+      '@napi-rs/image-linux-x64-gnu': 1.16.1
+      '@napi-rs/image-linux-x64-musl': 1.16.1
+      '@napi-rs/image-wasm32-wasi': 1.16.1
+      '@napi-rs/image-win32-arm64-msvc': 1.16.1
+      '@napi-rs/image-win32-ia32-msvc': 1.16.1
+      '@napi-rs/image-win32-x64-msvc': 1.16.1
+
+  '@napi-rs/wasm-runtime@1.3.0(@emnapi/core@2.0.0-beta.5)(@emnapi/runtime@2.0.0-beta.5)':
+    dependencies:
+      '@emnapi/core': 2.0.0-beta.5
+      '@emnapi/runtime': 2.0.0-beta.5
+      '@tybys/wasm-util': 0.10.5
+    optional: true
 
   '@node-rs/argon2-android-arm-eabi@2.2.2':
     optional: true
@@ -1374,6 +1585,11 @@ snapshots:
     optional: true
 
   '@rolldown/pluginutils@1.1.2': {}
+
+  '@tybys/wasm-util@0.10.5':
+    dependencies:
+      tslib: 2.9.1
+    optional: true
 
   '@types/better-sqlite3@7.6.13':
     dependencies:
@@ -1753,6 +1969,9 @@ snapshots:
   toad-cache@3.7.4: {}
 
   toidentifier@1.0.1: {}
+
+  tslib@2.9.1:
+    optional: true
 
   tsx@4.23.16:
     dependencies:
