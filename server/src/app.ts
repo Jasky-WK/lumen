@@ -11,6 +11,9 @@ import { registerSubscriptionRoutes } from './subscriptions.js';
 import { registerNotificationRoutes } from './notifications.js';
 import { registerFileRoutes } from './files.js';
 import { registerRecycleRoutes } from './recycle.js';
+import { registerNavRoutes } from './nav.js';
+import { registerSettingsRoutes } from './settings.js';
+import { registerIntegrationRoutes } from './integrations.js';
 import { registerHealthRoutes } from './routes/health.js';
 import { startScheduler } from './scheduler.js';
 import { APP_VERSION } from './version.js';
@@ -41,6 +44,9 @@ export async function buildApp(config: AppConfig): Promise<AppContext> {
   registerNotificationRoutes(app, { db, config });
   await registerFileRoutes(app, { db, config });
   registerRecycleRoutes(app, { db, config });
+  registerNavRoutes(app, { db });
+  registerSettingsRoutes(app, { db, config });
+  registerIntegrationRoutes(app, { db });
   await registerHealthRoutes(app, { config, db, startedAt });
 
   const hasWebBuild = fs.existsSync(path.join(config.webDistDir, 'index.html'));

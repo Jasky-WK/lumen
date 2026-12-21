@@ -4,6 +4,7 @@ import { z } from 'zod';
 import type { AppConfig } from './config.js';
 import type { Db } from './db.js';
 import { currentUserId, nowIso, parseBody, sendError } from './http.js';
+import { getDefaultSensitivity, getSubscriptionDefaultRemindDays } from './settings.js';
 import {
   addMonthsClamped,
   addYearsClamped,
@@ -15,7 +16,6 @@ import {
 
 const UNDO_WINDOW_MS = 8000;
 const MAX_AMOUNT_MINOR = 999_999_999_999;
-const DEFAULT_REMIND_DAYS = 5;
 
 type Currency = 'CNY' | 'USD';
 type BillingCycle = 'monthly' | 'quarterly' | 'semiannual' | 'yearly' | 'one_time';
@@ -403,10 +403,10 @@ export function registerSubscriptionRoutes(
       body.autoRenew === undefined ? 1 : body.autoRenew ? 1 : 0,
       body.quota ?? '',
       body.status ?? 'active',
-      body.remindDaysBefore ?? DEFAULT_REMIND_DAYS,
+      body.remindDaysBefore ?? getSubscriptionDefaultRemindDays(db),
       body.account ?? '',
       body.notes ?? '',
-      body.sensitivity ?? 'normal',
+      body.sensitivity ?? getDefaultSensitivity(db),
       now,
       now,
     );

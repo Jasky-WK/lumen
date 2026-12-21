@@ -91,7 +91,7 @@ pnpm start
 | `pnpm start` | 运行已构建的服务端 |
 | `pnpm typecheck` | 全仓库 TypeScript 类型检查 |
 | `pnpm license:check` | 扫描依赖许可证，拒绝 GPL/AGPL/LGPL/SSPL/UNLICENSED/NOASSERTION |
-| `pnpm test:api` | 服务端 API 集成测试（认证/会话/CSRF/限流/改密 + 任务/子任务/清单标签/重复任务/完成撤销/Today 聚合 + 订阅 CRUD/汇总/续费撤销 + 提醒引擎/站内通知 + 文件柜文件夹/上传/预览/下载/缩略图/软删除 + 回收站列表/恢复/立即清理/30 天过期清理/脱敏日志） |
+| `pnpm test:api` | 服务端 API 集成测试（认证/会话/CSRF/限流/改密 + 任务/子任务/清单标签/重复任务/完成撤销/Today 聚合 + 订阅 CRUD/汇总/续费撤销 + 提醒引擎/站内通知 + 文件柜文件夹/上传/预览/下载/缩略图/软删除 + 回收站列表/恢复/立即清理/30 天过期清理/脱敏日志 + 导航分组卡片/排序/URL 校验 + 设置持久化/数据导出 JSON 与 CSV + Lumo 集成占位） |
 | `pnpm test:smoke` | 冒烟测试：构建产物启动、健康检查、迁移幂等、认证后备份、重启后数据保留（需先 `pnpm build`） |
 | `pnpm test:visual` | Playwright 登录门禁测试 + 10 条页面交互测试 + 30 张视觉基线校验 |
 | `pnpm test:visual:update` | 重新生成视觉基线（UI 改动时使用） |

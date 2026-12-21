@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import type { AppConfig } from './config.js';
 import type { Db } from './db.js';
 import { diffDays, todayInTimeZone, zonedDateTimeToUtcMs } from './time.js';
+import { isInAppRemindersEnabled } from './settings.js';
 
 export const MASKED_NOTIFICATION_TITLE = '有 1 条提醒';
 
@@ -105,6 +106,7 @@ export function runTaskReminders(
   config: AppConfig,
   now: Date = new Date(),
 ): TaskReminderResult {
+  if (!isInAppRemindersEnabled(db)) return { created: 0, evaluated: 0 };
   const nowMs = now.getTime();
   const nowIso = new Date(nowMs).toISOString();
   const defaultOffset = readNumberSetting(
@@ -160,6 +162,7 @@ export function runSubscriptionRenewalReminders(
   config: AppConfig,
   now: Date = new Date(),
 ): RenewalReminderResult {
+  if (!isInAppRemindersEnabled(db)) return { created: 0, evaluated: 0 };
   const nowMs = now.getTime();
   const nowIso = new Date(nowMs).toISOString();
   const today = todayInTimeZone(config.tz, new Date(nowMs));
@@ -205,6 +208,7 @@ export function runOverdueSummary(
   const nowMs = now.getTime();
   const nowIso = new Date(nowMs).toISOString();
   const today = todayInTimeZone(config.tz, new Date(nowMs));
+  if (!isInAppRemindersEnabled(db)) return { created: 0, overdueCount: 0, date: today };
 
   const rows = db
     .prepare(

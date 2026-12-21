@@ -5,6 +5,7 @@ import type { AppConfig } from './config.js';
 import type { Db } from './db.js';
 import { currentUserId, nowIso, parseBody, sendError } from './http.js';
 import { nextOccurrence, parseRecurrenceRule } from './recurrence.js';
+import { getDefaultSensitivity } from './settings.js';
 import { addDays, diffDays, isValidDateString, todayInTimeZone } from './time.js';
 
 const DEFAULT_LIST_ID = 'list_inbox';
@@ -871,7 +872,7 @@ export function registerTaskRoutes(
         recurrenceRule: body.recurrenceRule ?? null,
         parentId,
         sortOrder,
-        sensitivity: body.sensitivity ?? 'normal',
+        sensitivity: body.sensitivity ?? getDefaultSensitivity(db),
         createdAt: now,
         updatedAt: now,
       });

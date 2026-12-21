@@ -10,6 +10,11 @@ import { z } from 'zod';
 import type { AppConfig } from './config.js';
 import type { Db } from './db.js';
 import { currentUserId, nowIso, parseBody, sendError } from './http.js';
+import {
+  getDefaultSensitivity,
+  getEffectiveMaxUploadBytes,
+  isFileThumbnailsEnabled,
+} from './settings.js';
 
 const MAX_THUMBNAIL_SOURCE_BYTES = 64 * 1024 * 1024;
 
@@ -296,6 +301,28 @@ function safeChildPath(rootDir: string, name: string): string {
   return resolved;
 }
 
+class UploadTooLargeError extends Error {
+  code = 'UPLOAD_TOO_LARGE_SETTING';
+  constructor() {
+    super('UPLOAD_TOO_LARGE_SETTING');
+  }
+}
+
+function isUploadTooLargeError(error: unknown): boolean {
+  let cursor: unknown = error;
+  for (let depth = 0; depth < 4 && cursor; depth += 1) {
+    if (cursor instanceof UploadTooLargeError) return true;
+    if (
+      typeof cursor === 'object' &&
+      (cursor as { code?: string }).code === 'UPLOAD_TOO_LARGE_SETTING'
+    ) {
+      return true;
+    }
+    cursor = typeof cursor === 'object' ? (cursor as { cause?: unknown }).cause : undefined;
+  }
+  return false;
+}
+
 function isTooLargeError(error: unknown): boolean {
   if (!error || typeof error !== 'object') return false;
   const code = (error as { code?: string }).code ?? '';
@@ -577,6 +604,9 @@ export async function registerFileRoutes(
     }
 
     activeUploads += 1;
+    const maxUploadBytes = getEffectiveMaxUploadBytes(db, config);
+    const thumbnailsEnabled = isFileThumbnailsEnabled(db);
+    const defaultSensitivity = getDefaultSensitivity(db);
     let tempPath: string | null = null;
     let finalPath: string | null = null;
     let thumbPath: string | null = null;
@@ -606,6 +636,10 @@ export async function registerFileRoutes(
             const meter = new Transform({
               transform(chunk: Buffer, _encoding, callback) {
                 sizeBytes += chunk.length;
+                if (sizeBytes > maxUploadBytes) {
+                  callback(new UploadTooLargeError());
+                  return;
+                }
                 hash.update(chunk);
                 callback(null, chunk);
               },
@@ -618,7 +652,7 @@ export async function registerFileRoutes(
                 reply,
                 413,
                 'FILE_TOO_LARGE',
-                `单个文件不能超过 ${Math.round(config.maxUploadBytes / 1024 / 1024)} MB`,
+                `单个文件不能超过 ${Math.round(maxUploadBytes / 1024 / 1024)} MB`,
               );
             }
             uploaded = {
@@ -638,12 +672,20 @@ export async function registerFileRoutes(
           await fs.promises.rm(tempPath, { force: true }).catch(() => undefined);
           tempPath = null;
         }
+        if (isUploadTooLargeError(error)) {
+          return sendError(
+            reply,
+            413,
+            'FILE_TOO_LARGE',
+            `单个文件不能超过 ${Math.round(maxUploadBytes / 1024 / 1024)} MB`,
+          );
+        }
         if (isTooLargeError(error)) {
           return sendError(
             reply,
             413,
             'FILE_TOO_LARGE',
-            `单个文件不能超过 ${Math.round(config.maxUploadBytes / 1024 / 1024)} MB`,
+            `单个文件不能超过 ${Math.round(maxUploadBytes / 1024 / 1024)} MB`,
           );
         }
         return sendError(reply, 400, 'UPLOAD_FAILED', '文件上传失败，请重试');
@@ -669,7 +711,8 @@ export async function registerFileRoutes(
         tempPath = null;
         return sendError(reply, 400, 'VALIDATION_ERROR', '隐私级别无效');
       }
-      const sensitivity = (sensitivityRaw as 'normal' | 'private' | undefined) ?? 'normal';
+      const sensitivity =
+        (sensitivityRaw as 'normal' | 'private' | undefined) ?? defaultSensitivity;
       const description = fields.description ?? '';
       if (description.length > 2000) {
         await fs.promises.rm(uploaded.tempPath, { force: true });
@@ -695,7 +738,11 @@ export async function registerFileRoutes(
       tempPath = null;
 
       let thumbName: string | null = null;
-      if (preview?.kind === 'image' && uploaded.sizeBytes <= MAX_THUMBNAIL_SOURCE_BYTES) {
+      if (
+        thumbnailsEnabled &&
+        preview?.kind === 'image' &&
+        uploaded.sizeBytes <= MAX_THUMBNAIL_SOURCE_BYTES
+      ) {
         try {
           thumbName = `${uploaded.storedName}.jpg`;
           thumbPath = safeChildPath(config.thumbsDir, thumbName);
